@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Wifeyy Avanuuuu ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI,sans-serif;
+  background:linear-gradient(120deg,#ffdde1,#ee9ca7);
+  overflow:hidden;
+}
+.section{
+  display:none;
+  height:100vh;
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+.section.active{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.box{
+  background:rgba(255,255,255,0.25);
+  padding:30px;
+  border-radius:20px;
+  max-width:720px;
+}
+button{
+  margin-top:20px;
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:1em;
+  cursor:pointer;
+}
+img{
+  width:260px;
+  border-radius:18px;
+  margin:15px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="section active" id="page1">
+  <div class="box">
+    <h1>💌 Dear Avanuuuu Baby 💌</h1>
+    <p id="typeText"></p>
+    <button id="btn1" onclick="go(2)" style="display:none;">Open My Heart 💖</button>
+  </div>
+</div>
+
+<div class="section" id="page2">
+  <div class="box">
+    <h1>😄 Cute + Funny 😄</h1>
+    <p>
+      Unlimited pyaar 💕<br><br>
+      Free hugs 🤗<br><br>
+      One 5 year younger wifey 😌<br><br>
+      Side effect: Missing me a LOT 😏
+    </p>
+    <button onclick="go(3)">Next 🙄❤️</button>
+  </div>
+</div>
+
+<div class="section" id="page3">
+  <div class="box">
+    <h1>📸 Us. Always Us.</h1>
+    <img id="photo" src="photo1.jpg">
+    <p id="caption"></p>
+    <button onclick="prevPhoto()">⬅️</button>
+    <button onclick="nextPhoto()">➡️</button><br>
+    <button onclick="go(4)">Next Level 🎮</button>
+  </div>
+</div>
+
+<div class="section" id="page4">
+  <div class="box">
+    <h1>💖 Why I Love You</h1>
+    <p>
+      Tumhari smile jaan le leti hai 🥹<br><br>
+      Tu mari best friend + future ho ❤️<br><br>
+      Mari 5 year younger wifey 😏
+    </p>
+    <button onclick="go(5)">Game 🎮</button>
+  </div>
+</div>
+
+<div class="section" id="page5">
+  <div class="box">
+    <h1>🎮 Tap the Heart</h1>
+    Score: <span id="score">0</span><br><br>
+    <button onclick="addScore()">❤️ TAP ❤️</button><br>
+    <button onclick="go(6)">Continue 😌</button>
+  </div>
+</div>
+
+<div class="section" id="page6">
+  <div class="box">
+    <h1>🥹 From My Heart</h1>
+    <p>
+      Bas pyaar karu priye,<br>
+      shaadi karke haath thaam lu…<br><br>
+      Agla janam bhi book kar loon ❤️
+    </p>
+    <button onclick="go(7)">Promise 🤞</button>
+  </div>
+</div>
+
+<div class="section" id="page7">
+  <div class="box">
+    <h1>🤞 My Promise</h1>
+    <p>
+      Tum hamesha meri ho ❤️<br><br>
+      Main hamesha tumhara 😌
+    </p>
+    <button onclick="go(8)">Final 🎂</button>
+  </div>
+</div>
+
+<div class="section" id="page8">
+  <div class="box">
+    <h1>🎂 Happy Birthday Avanuuuu 🎂</h1>
+    <p>
+      Sirf aaj nahi,<br>
+      har din special kyunki tum ho ❤️<br><br>
+      I love you — always 💖
+    </p>
+  </div>
+</div>
+
+<script>
+const text=`Before the world wished you…
+
+I wanted to give you something different.
+
+A small world,
+where every page says —
+
+I love you ❤️`;
+
+let i=0;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("typeText").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeWriter,40);
+  }else{
+    document.getElementById("btn1").style.display="inline-block";
+  }
+}
+typeWriter();
+
+function go(n){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+}
+
+const photos=[
+ {src:"photo1.jpg",text:"She ❤️"},
+ {src:"photo2.jpg",text:"My smile reason 🥹"},
+ {src:"photo3.jpg",text:"Forever us 💖"},
+ {src:"photo4.jpg",text:"Home 🏠"},
+ {src:"photo5.jpg",text:"Again & again 💕"},
+ {src:"photo6.jpg",text:"Future 💍"},
+ {src:"photo7.jpg",text:"Us > Everything 🌍"}
+];
+let p=0;
+function showPhoto(){
+ photo.src=photos[p].src;
+ caption.innerText=photos[p].text;
+}
+function nextPhoto(){p=(p+1)%photos.length;showPhoto();}
+function prevPhoto(){p=(p-1+photos.length)%photos.length;showPhoto();}
+
+let score=0;
+function addScore(){
+ score++;
+ document.getElementById("score").innerText=score;
+}
+</script>
+
+</body>
+</html>
